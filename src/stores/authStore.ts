@@ -67,6 +67,7 @@ export const useAuthStore = create<AuthStore>()(
       },
 
       login: async (email: string, password: string) => {
+        if (get().isLoading) return;
         set({ isLoading: true });
         try {
           const session = await authApi.login(email, password);
@@ -81,6 +82,7 @@ export const useAuthStore = create<AuthStore>()(
       },
 
       sendRegisterOtp: async (email: string) => {
+        if (get().isLoading) return;
         set({ isLoading: true });
         try {
           const data = await authApi.sendRegisterOtp(email);
@@ -95,6 +97,7 @@ export const useAuthStore = create<AuthStore>()(
       },
 
       verifyRegisterOtp: async (payload) => {
+        if (get().isLoading) return;
         set({ isLoading: true });
         try {
           const session = await authApi.verifyRegisterOtp(payload);
@@ -113,6 +116,7 @@ export const useAuthStore = create<AuthStore>()(
       },
 
       sendForgotPasswordOtp: async (email: string) => {
+        if (get().isLoading) return;
         set({ isLoading: true });
         try {
           const data = await authApi.sendForgotOtp(email);
@@ -127,6 +131,7 @@ export const useAuthStore = create<AuthStore>()(
       },
 
       verifyForgotPasswordOtp: async (payload) => {
+        if (get().isLoading) return;
         set({ isLoading: true });
         try {
           await authApi.verifyForgotOtp(payload);
@@ -139,6 +144,7 @@ export const useAuthStore = create<AuthStore>()(
       },
 
       changePassword: async (payload) => {
+        if (get().isLoading) return;
         set({ isLoading: true });
         try {
           const token = await tokenStorage.getAccessToken();
