@@ -15,7 +15,14 @@ async function post<T>(path: string, body: unknown, token?: string): Promise<T> 
     body: JSON.stringify(body),
   });
 
-  const payload = (await res.json()) as ApiResponse<T>;
+  const text = await res.text();
+  let payload: ApiResponse<T>;
+  try {
+    payload = JSON.parse(text);
+  } catch (e) {
+    throw new Error(res.ok ? 'Invalid JSON response from server' : text);
+  }
+
   if (!res.ok || !payload.success) {
     throw new Error(payload.message || 'Request failed');
   }
@@ -31,7 +38,14 @@ async function get<T>(path: string, token: string): Promise<T> {
     },
   });
 
-  const payload = (await res.json()) as ApiResponse<T>;
+  const text = await res.text();
+  let payload: ApiResponse<T>;
+  try {
+    payload = JSON.parse(text);
+  } catch (e) {
+    throw new Error(res.ok ? 'Invalid JSON response from server' : text);
+  }
+
   if (!res.ok || !payload.success) {
     throw new Error(payload.message || 'Request failed');
   }
